@@ -1102,6 +1102,7 @@ function saveCart() {
     }
 
     function updateCartUI() {
+      saveCart();
       document.getElementById('cartCount').innerText = cart.reduce((s, c) => s + c.qty, 0);
       const list = document.getElementById('cartItemsList');
       if (cart.length === 0) {
