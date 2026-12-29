@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flora Boutique | ბოტანიკური სალონი</title>
+  <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-nino-elite-cond/css/bpg-nino-elite-cond.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f7f3eb;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(114, 134, 109, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(186, 135, 118, 0.09) 0%, transparent 50%);
+      color: #2c352d;
+      font-family: 'Noto Serif Georgian', serif;
+      line-height: 1.75;
+    }
+
+    /* ნავიგაცია */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 7%;
+      background: rgba(247, 243, 235, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(74, 93, 78, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #3a4f3e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span {
+      font-style: italic;
+      color: #9e6b5b;
+      font-size: 22px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    nav a {
+      font-family: 'BPG Nino Elite Cond', serif;
+      color: #3a4f3e;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 17px;
+      letter-spacing: 0.6px;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #9e6b5b;
+    }
+    .lang-switch {
+      display: flex;
+      border: 1px solid rgba(58, 79, 62, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #3a4f3e;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .lang-btn.active {
+      background: #3a4f3e;
+      color: #f7f3eb;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 7%;
+    }
+
+    /* მთავარი სექცია (ვინტაჟური ფასადის გრავიურით) */
+    .hero {
+      padding: 75px 0 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+    }
+    .hero-text {
+      max-width: 560px;
+    }
+    .hero-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: #9e6b5b;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 50px;
+      line-height: 1.15;
+      color: #243026;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .hero h1 span {
+      font-style: italic;
+      color: #9e6b5b;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #525e54;
+      margin-bottom: 32px;
+    }
+    .btn-botanical {
+      display: inline-block;
+      background-color: #3a4f3e;
+      color: #f7f3eb;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 18px;
+      letter-spacing: 0.8px;
+      padding: 12px 30px;
+      text-decoration: none;
+      border: 1px solid #3a4f3e;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-botanical:hover {
+      background-color: transparent;
+      color: #3a4f3e;
+    }
+
+    /* ფანქრით შესრულებული მაღაზიის ფასადის ილუსტრაცია */
+    .facade-sketch {
+      width: 440px;
+      background: #fdfbf7;
+      border: 1px solid rgba(58, 79, 62, 0.25);
+      padding: 14px;
+      box-shadow: 0 14px 35px rgba(44, 53, 45, 0.08);
+    }
+
+    section {
+      padding: 70px 0;
+      border-top: 1px solid rgba(58, 79, 62, 0.14);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #9e6b5b;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      color: #243026;
+      font-weight: 600;
+    }
+
+    /* სეზონური თაიგულების ბარათები */
+    .bouquet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .bouquet-card {
+      background: #fdfbf7;
+      border: 1px solid rgba(58, 79, 62, 0.2);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bouquet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(44, 53, 45, 0.1);
+      border-color: #9e6b5b;
+    }
+    .bouquet-icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .bouquet-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: #243026;
+      margin-bottom: 8px;
+    }
+    .bouquet-card p {
+      font-size: 14px;
+      color: #5c685e;
+      margin-bottom: 20px;
+    }
+    .bouquet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(58, 79, 62, 0.12);
+      padding-top: 14px;
+    }
+    .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #9e6b5b;
+    }
+    .select-btn {
+      background: transparent;
+      border: 1px solid #3a4f3e;
+      color: #3a4f3e;
+      padding: 6px 14px;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .select-btn:hover {
+      background: #3a4f3e;
+      color: #f7f3eb;
+    }
+
+    /* შეკვეთის ფორმა */
+    .order-box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fdfbf7;
+      border: 1px solid rgba(58, 79, 62, 0.25);
+      padding: 40px 36px;
+      box-shadow: 0 12px 35px rgba(44, 53, 45, 0.07);
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 15px;
+      color: #3a4f3e;
+      margin-bottom: 6px;
+    }
+    .order-box input, .order-box select, .order-box textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(58, 79, 62, 0.3);
+      background: #f7f3eb;
+      color: #2c352d;
+      font-family: 'Noto Serif Georgian', serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .order-box input:focus, .order-box select:focus, .order-box textarea:focus {
+      border-color: #9e6b5b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 0;
+      border-top: 1px solid rgba(58, 79, 62, 0.16);
+      background: #efe9dd;
+      color: #525e54;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; }
+      .facade-sketch { width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌿 Flora <span>Boutique</span></div>
+    <div class="nav-right">
+      <nav>
+        <a href="#collection" id="nav-col">თაიგულები</a>
+        <a href="#order" id="nav-ord">შეკვეთა</a>
+        <a href="#contact" id="nav-con">მისამართი</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-ka" onclick="setFlowerLang('ka')">KA</button>
+        <button class="lang-btn" id="btn-en" onclick="setFlowerLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO ფანქრით ნახატი ვინტაჟური ფასადის ილუსტრაციით -->
+    <section class="hero" style="border-top:none;">
+      <div class="hero-text">
+        <div class="hero-tag" id="hero-sub">Artisanal Floristry &amp; Botanical Atelier</div>
+        <h1 id="hero-title">ბუნების პოეზია <span>თითოეულ თაიგულში</span></h1>
+        <p id="hero-desc">სეზონური, სურნელოვანი ყვავილების საავტორო კომპოზიციები, შექმნილი სითბოთი და დახვეწილი გემოვნებით თქვენი განსაკუთრებული დღეებისთვის.</p>
+        <a href="#collection" class="btn-botanical" id="hero-btn">კოლექციის ნახვა</a>
+      </div>
+
+      <!-- ვინტაჟური ყვავილების მაღაზიის ფასადის გრავიურა (SVG Pencil Sketch) -->
+      <div class="facade-sketch">
+        <svg viewBox="0 0 420 340" width="100%" fill="none" stroke="#3a4f3e" stroke-width="1.3" stroke-linecap="round">
+          <!-- გარე ჩარჩო -->
+          <rect x="12" y="12" width="396" height="316" stroke="rgba(58, 79, 62, 0.35)"/>
+          <!-- სახურავის კარნიზი და ტენტი -->
+          <path d="M40 75 H380 M48 85 H372" stroke-width="1.8"/>
+          <rect x="75" y="42" width="270" height="33" fill="#f7f3eb" stroke="#3a4f3e"/>
+          <text x="210" y="64" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="#3a4f3e" stroke="none" letter-spacing="3">FLORA BOUTIQUE</text>
+          <!-- ზოლიანი მარკიზი (ტენტი) -->
+          <path d="M55 85 L40 125 H380 L365 85 Z" fill="rgba(158, 107, 91, 0.12)"/>
+          <path d="M40 125 Q57 136, 74 125 Q91 136, 108 125 Q125 136, 142 125 Q159 136, 176 125 Q193 136, 210 125 Q227 136, 244 125 Q261 136, 278 125 Q295 136, 312 125 Q329 136, 346 125 Q363 136, 380 125"/>
+          <line x1="95" y1="85" x2="88" y2="125" stroke-dasharray="2 2"/>
+          <line x1="150" y1="85" x2="146" y2="125" stroke-dasharray="2 2"/>
+          <line x1="210" y1="85" x2="210" y2="125" stroke-dasharray="2 2"/>
+          <line x1="270" y1="85" x2="274" y2="125" stroke-dasharray="2 2"/>
+          <line x1="325" y1="85" x2="332" y2="125" stroke-dasharray="2 2"/>
+
+          <!-- ცენტრალური შესასვლელი კარი -->
+          <rect x="172" y="145" width="76" height="160"/>
+          <rect x="182" y="155" width="56" height="82"/>
+          <circle cx="238" cy="248" r="3" fill="#9e6b5b"/>
+          <!-- გვერდითა ვიტრინები -->
+          <rect x="65" y="145" width="90" height="125"/>
+          <rect x="265" y="145" width="90" height="125"/>
+
+          <!-- ყვავილების ქოთნები და კალათები ფასადის წინ -->
+          <path d="M72 275 H112 L106 305 H78 Z" fill="rgba(158, 107, 91, 0.18)"/>
+          <circle cx="84" cy="264" r="9" stroke="#9e6b5b"/>
+          <circle cx="96" cy="260" r="10" stroke="#3a4f3e"/>
+          <circle cx="105" cy="266" r="8" stroke="#9e6b5b"/>
+
+          <path d="M122 280 H156 L151 305 H127 Z" fill="rgba(58, 79, 62, 0.15)"/>
+          <path d="M130 280 C125 262, 136 255, 139 272 C142 254, 154 262, 148 280"/>
+
+          <path d="M270 280 H304 L299 305 H275 Z" fill="rgba(58, 79, 62, 0.15)"/>
+          <path d="M278 280 C273 262, 284 255, 287 272 C290 254, 302 262, 296 280"/>
+
+          <path d="M312 275 H352 L346 305 H318 Z" fill="rgba(158, 107, 91, 0.18)"/>
+          <circle cx="324" cy="265" r="8" stroke="#9e6b5b"/>
+          <circle cx="335" cy="260" r="10" stroke="#3a4f3e"/>
+          <circle cx="345" cy="266" r="8" stroke="#9e6b5b"/>
+
+          <!-- ქვაფენილის ხაზი -->
+          <line x1="30" y1="305" x2="390" y2="305" stroke-width="1.6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- სეზონური თაიგულები -->
+    <section id="collection">
+      <div class="section-header">
+        <div class="section-sub" id="col-sub">Seasonal Bouquets</div>
+        <h2 class="section-title" id="col-title">საავტორო თაიგულები</h2>
+      </div>
+
+      <div class="bouquet-grid">
+        <div class="bouquet-card">
+          <div>
+            <div class="bouquet-icon">🌸</div>
+            <h3 id="b1-title">პარიზული დილა</h3>
+            <p id="b1-desc">ნაზი ვარდისფერი პიონები, თეთრი რანუნკულუსი და არომატული ევკალიპტის ტოტები აბრეშუმის ლენტით.</p>
+          </div>
+          <div class="bouquet-footer">
+            <span class="price" id="b1-price">95 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet('პარიზული დილა')" id="b1-btn">არჩევა</button>
+          </div>
+        </div>
+
+        <div class="bouquet-card">
+          <div>
+            <div class="bouquet-icon">🌿</div>
+            <h3 id="b2-title">ტოსკანური ბაღი</h3>
+            <p id="b2-desc">ველური გვირილა, ლავანდა, ზეთისხილის რტოები და კრემისფერი ბაღის ვარდები კრაფტ შეფუთვაში.</p>
+          </div>
+          <div class="bouquet-footer">
+            <span class="price" id="b2-price">80 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet('ტოსკანური ბაღი')" id="b2-btn">არჩევა</button>
+          </div>
+        </div>
+
+        <div class="bouquet-card">
+          <div>
+            <div class="bouquet-icon">🌷</div>
+            <h3 id="b3-title">ხავერდის სიმფონია</h3>
+            <p id="b3-desc">ღრმა ბორდოსფერი და ატმისფერი ვარდების დახვეწილი კომპოზიცია განსაკუთრებული საღამოსთვის.</p>
+          </div>
+          <div class="bouquet-footer">
+            <span class="price" id="b3-price">120 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet('ხავერდის სიმფონია')" id="b3-btn">არჩევა</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- შეკვეთის ფორმა -->
+    <section id="order">
+      <div class="section-header">
+        <div class="section-sub" id="ord-sub">Bespoke Delivery</div>
+        <h2 class="section-title" id="ord-title">თაიგულის შეკვეთა</h2>
+      </div>
+
+      <div class="order-box">
+        <div class="form-group">
+          <label for="selectedBouquet" id="lbl-bouquet">არჩეული თაიგული</label>
+          <select id="selectedBouquet">
+            <option value="პარიზული დილა">პარიზული დილა — 95 ₾</option>
+            <option value="ტოსკანური ბაღი">ტოსკანური ბაღი — 80 ₾</option>
+            <option value="ხავერდის სიმფონია">ხავერდის სიმფონია — 120 ₾</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="clientName" id="lbl-name">თქვენი სახელი</label>
+          <input type="text" id="clientName" placeholder="მაგ. მარიამი...">
+        </div>
+        <div class="form-group">
+          <label for="deliveryAddress" id="lbl-addr">მიტანის მისამართი</label>
+          <input type="text" id="deliveryAddress" placeholder="ქუჩა, ნომერი...">
+        </div>
+        <div class="form-group">
+          <label for="cardNote" id="lbl-note">ბარათის ტექსტი (სურვილისამებრ)</label>
+          <textarea id="cardNote" rows="2" placeholder="სასიყვარულო ან მისალოცი გზავნილი..."></textarea>
+        </div>
+        <button class="btn-botanical" style="width:100%;" onclick="confirmFlowerOrder()" id="submit-flower-btn">შეკვეთის გაფორმება</button>
+        <div id="flowerOrderMsg" style="margin-top:16px; text-align:center; color:#3a4f3e; font-weight:600; font-size:14px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contact">
+    <p id="foot-info">📍 ბარნოვის ქუჩა №42 &nbsp;•&nbsp; 📞 +995 555 22 33 44 &nbsp;•&nbsp; 🕒 10:00 – 22:00</p>
+    <p style="margin-top:10px; font-size:12px;">🌿 © Flora Boutique — Botanical Atelier</p>
+  </footer>
+
+  <script>
+    let flowerLang = 'ka';
+
+    function chooseBouquet(name) {
+      document.getElementById('selectedBouquet').value = name;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function confirmFlowerOrder() {
+      const bouquet = document.getElementById('selectedBouquet').value;
+      const name = document.getElementById('clientName').value.trim();
+      const addr = document.getElementById('deliveryAddress').value.trim();
+      const msg = document.getElementById('flowerOrderMsg');
+
+      if (!name || !addr) {
+        msg.innerText = flowerLang === 'en'
+          ? '✖ Please fill in your name and delivery address.'
+          : '✖ გთხოვთ, მიუთითოთ თქვენი სახელი და მიტანის მისამართი.';
+        return;
+      }
+
+      msg.innerText = flowerLang === 'en'
+        ? `✔ Thank you, ${name}! Your "${bouquet}" bouquet is being prepared for delivery to ${addr}.`
+        : `✔ გმადლობთ, ${name}! თაიგული „${bouquet}“ მზადდება მისამართზე (${addr}) მისატანად.`;
+    }
+
+    function setFlowerLang(lang) {
+      flowerLang = lang;
+      document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('flowerOrderMsg').innerText = '';
+
+      if (lang === 'en') {
+        document.getElementById('nav-col').innerText = 'Bouquets';
+        document.getElementById('nav-ord').innerText = 'Order';
+        document.getElementById('nav-con').innerText = 'Location';
+        document.getElementById('hero-title').innerHTML = 'Poetry of Nature <span>in Every Bouquet</span>';
+        document.getElementById('hero-desc').innerText = 'Seasonal fragrant floral arrangements crafted with warmth and refined botanical taste for your special moments.';
+        document.getElementById('hero-btn').innerText = 'Explore Collection';
+        document.getElementById('col-title').innerText = 'Signature Bouquets';
+        document.getElementById('b1-title').innerText = 'Parisian Morning';
+        document.getElementById('b1-desc').innerText = 'Soft pink peonies, white ranunculus, and fragrant eucalyptus tied with silk ribbon.';
+        document.getElementById('b1-price').innerText = '$35';
+        document.getElementById('b1-btn').innerText = 'Select';
+        document.getElementById('b2-title').innerText = 'Tuscan Garden';
+        document.getElementById('b2-desc').innerText = 'Wild chamomile, lavender, olive branches, and cream garden roses in kraft wrap.';
+        document.getElementById('b2-price').innerText = '$30';
+        document.getElementById('b2-btn').innerText = 'Select';
+        document.getElementById('b3-title').innerText = 'Velvet Symphony';
+        document.getElementById('b3-desc').innerText = 'Deep burgundy and peach roses arranged for an unforgettable evening.';
+        document.getElementById('b3-price').innerText = '$45';
+        document.getElementById('b3-btn').innerText = 'Select';
+        document.getElementById('ord-title').innerText = 'Order a Bouquet';
+        document.getElementById('lbl-bouquet').innerText = 'Selected Bouquet';
+        document.getElementById('lbl-name').innerText = 'Your Name';
+        document.getElementById('clientName').placeholder = 'e.g. Mariam...';
+        document.getElementById('lbl-addr').innerText = 'Delivery Address';
+        document.getElementById('deliveryAddress').placeholder = 'Street, number...';
+        document.getElementById('lbl-note').innerText = 'Greeting Card Note (Optional)';
+        document.getElementById('cardNote').placeholder = 'Write your personal message...';
+        document.getElementById('submit-flower-btn').innerText = 'Confirm Order';
+        document.getElementById('foot-info').innerHTML = '📍 42 Barnovi Street &nbsp;•&nbsp; 📞 +995 555 22 33 44 &nbsp;•&nbsp; 🕒 10:00 – 22:00';
+      } else {
+        document.getElementById('nav-col').innerText = 'თაიგულები';
+        document.getElementById('nav-ord').innerText = 'შეკვეთა';
+        document.getElementById('nav-con').innerText = 'მისამართი';
+        document.getElementById('hero-title').innerHTML = 'ბუნების პოეზია <span>თითოეულ თაიგულში</span>';
+        document.getElementById('hero-desc').innerText = 'სეზონური, სურნელოვანი ყვავილების საავტორო კომპოზიციები, შექმნილი სითბოთი და დახვეწილი გემოვნებით თქვენი განსაკუთრებული დღეებისთვის.';
+        document.getElementById('hero-btn').innerText = 'კოლექციის ნახვა';
+        document.getElementById('col-title').innerText = 'საავტორო თაიგულები';
+        document.getElementById('b1-title').innerText = 'პარიზული დილა';
+        document.getElementById('b1-desc').innerText = 'ნაზი ვარდისფერი პიონები, თეთრი რანუნკულუსი და არომატული ევკალიპტის ტოტები აბრეშუმის ლენტით.';
+        document.getElementById('b1-price').innerText = '95 ₾';
+        document.getElementById('b1-btn').innerText = 'არჩევა';
+        document.getElementById('b2-title').innerText = 'ტოსკანური ბაღი';
+        document.getElementById('b2-desc').innerText = 'ველური გვირილა, ლავანდა, ზეთისხილის რტოები და კრემისფერი ბაღის ვარდები კრაფტ შეფუთვაში.';
+        document.getElementById('b2-price').innerText = '80 ₾';
+        document.getElementById('b2-btn').innerText = 'არჩევა';
+        document.getElementById('b3-title').innerText = 'ხავერდის სიმფონია';
+        document.getElementById('b3-desc').innerText = 'ღრმა ბორდოსფერი და ატმისფერი ვარდების დახვეწილი კომპოზიცია განსაკუთრებული საღამოსთვის.';
+        document.getElementById('b3-price').innerText = '120 ₾';
+        document.getElementById('b3-btn').innerText = 'არჩევა';
+        document.getElementById('ord-title').innerText = 'თაიგულის შეკვეთა';
+        document.getElementById('lbl-bouquet').innerText = 'არჩეული თაიგული';
+        document.getElementById('lbl-name').innerText = 'თქვენი სახელი';
+        document.getElementById('clientName').placeholder = 'მაგ. მარიამი...';
+        document.getElementById('lbl-addr').innerText = 'მიტანის მისამართი';
+        document.getElementById('deliveryAddress').placeholder = 'ქუჩა, ნომერი...';
+        document.getElementById('lbl-note').innerText = 'ბარათის ტექსტი (სურვილისამებრ)';
+        document.getElementById('cardNote').placeholder = 'სასიყვარულო ან მისალოცი გზავნილი...';
+        document.getElementById('submit-flower-btn').innerText = 'შეკვეთის გაფორმება';
+        document.getElementById('foot-info').innerHTML = '📍 ბარნოვის ქუჩა №42 &nbsp;•&nbsp; 📞 +995 555 22 33 44 &nbsp;•&nbsp; 🕒 10:00 – 22:00';
+      }
+    }
+  </script>
+
+</body>
+</html>
