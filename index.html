@@ -672,8 +672,8 @@
         <span>🧺</span> <span id="cartLbl">კალათა</span> <span class="cart-badge" id="cartCount">0</span>
       </button>
       <div class="lang-switch">
-        <button class="lang-btn active" id="btn-ka" onclick="setFlowerLang('ka')">KA</button>
-        <button class="lang-btn" id="btn-en" onclick="setFlowerLang('en')">EN</button>
+        <button class="lang-btn active" id="btn-en" onclick="setFlowerLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ka" onclick="setFlowerLang('ka')">KA</button>
       </div>
     </div>
   </header>
@@ -1261,9 +1261,7 @@ function saveCart() {
       }
     }
 
-    populateBuilderSelects();
-    renderBouquets();
-    updateCartUI();
+  setFlowerLang('en');
   </script>
 
 </body>
