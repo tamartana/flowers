@@ -951,7 +951,11 @@
     let lang = 'ka';
     let currentCat = 'all';
     let activeMood = null;
-    let cart = [];
+   let cart = JSON.parse(localStorage.getItem('flora_cart')) || [];
+
+function saveCart() {
+  localStorage.setItem('flora_cart', JSON.stringify(cart));
+} 
 
     const bouquets = [
       { id: 1, cat: 'romantic', tag: 'Romantic', kaT: 'პარიზული დილა', enT: 'Parisian Morning', kaD: 'ვარდისფერი პიონები, თეთრი რანუნკულუსი და ევკალიპტი ოქროსფერი აბრეშუმის ლენტით.', enD: 'Pink peonies, white ranunculus, and eucalyptus tied with golden silk ribbon.', gel: 95, usd: 35 },
